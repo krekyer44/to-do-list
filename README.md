@@ -1,42 +1,47 @@
-# .
+# Список задач
 
-This template should help get you started developing with Vue 3 in Vite.
+Простой веб-сервис, который помогает записывать повседневные дела и следить за их выполнением. Интерфейс адаптирован для компьютеров и мобильных устройств.
 
-## Recommended IDE Setup
+## Попробовать онлайн
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+Откройте опубликованную версию сервиса:
 
-## Recommended Browser Setup
+**[Перейти к списку задач](https://to-do-list-testwork-krekyer.netlify.app)**
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Как пользоваться
 
-## Type Support for `.vue` Imports in TS
+- Введите задачу в поле и нажмите **Добавить** или клавишу **Enter**.
+- Нажмите на кружок слева от задачи, чтобы отметить её выполненной или вернуть в активные.
+- Нажмите на значок корзины, чтобы удалить задачу.
+- Счётчик рядом с заголовком показывает количество невыполненных задач.
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+Список сохраняется автоматически в `localStorage` браузера. После обновления страницы задачи останутся на месте. Данные хранятся только в текущем браузере на текущем устройстве и не синхронизируются с другими устройствами или пользователями.
 
-## Customize configuration
+## Запуск локально
 
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+Нужен Node.js `22.18.x` или новее, либо `24.12` и новее.
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Type-Check, Compile and Minify for Production
+Откройте адрес, который Vite покажет в терминале (обычно `http://localhost:5173`).
+
+Чтобы открыть локальную версию другим устройствам в той же сети, запустите сервер с доступом по локальной сети:
+
+```sh
+npm run dev -- --host 0.0.0.0
+```
+
+Затем откройте на другом устройстве адрес с локальным IP компьютера, например `http://192.168.1.25:5173`. Компьютер с запущенным сервером должен оставаться включённым, а брандмауэр может запросить разрешение на подключение.
+
+## Сборка
+
+Проверить типы и создать production-сборку:
 
 ```sh
 npm run build
 ```
+
+Готовые статические файлы появятся в папке `dist`. Приложение использует Vue 3, TypeScript и Vite; сервер или база данных для работы списка не нужны.
